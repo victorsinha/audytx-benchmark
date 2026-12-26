@@ -1,0 +1,25 @@
+variable "dev_account_id" {
+  description = "The account id of the dev account"
+  type        = string
+}
+
+variable "prod_account_id" {
+  description = "The account id of the prod account"
+  type        = string
+}
+
+variable "operations_account_id" {
+  description = "The account id of the operations account"
+  type        = string
+}
+
+variable "resource_suffix" {
+  description = "Random suffix for globally namespaced resources to prevent conflicts"
+  type        = string
+}
+
+variable "flag_value" {
+  description = "CTF flag value stored in SSM Parameter Store. Set via plabs flags (loaded from flags.default.yaml or a vendor override file). Defaults to flag{MISSING} so the module is deployable in isolation."
+  type        = string
+  default     = "flag{MISSING}"
+} 
