@@ -6,6 +6,9 @@
 # Upstream code is copied, never run. If a repo is held back (see
 # scripts/update_corpus.py), the rest are still updated and pushed, and the run
 # then fails so the owner gets an email.
+#
+# The main branch only accepts pull requests. This job is the one exception: it
+# pushes with a deploy key (REFRESH_KEY) that can write to this repo only.
 
 name: Weekly refresh
 
@@ -15,7 +18,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: update-corpus
@@ -33,6 +36,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
+          ssh-key: ${{ secrets.REFRESH_KEY }}
 
       - name: Update the corpus
         id: update
